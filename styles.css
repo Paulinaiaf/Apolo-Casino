@@ -1,0 +1,1413 @@
+/* Reinicio */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #d4af37;
+  --secondary-color: #8b0000;
+  --accent-color: #ff6b35;
+  --background-dark: #1a1a1a;
+  --background-light: #2d2d2d;
+  --text-light: #ffffff;
+  --text-muted: #cccccc;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --border-color: #444444;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--background-dark) 0%, var(--background-light) 100%);
+  color: var(--text-light);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/*NAVBAR*/
+.header {
+    background: rgba(64, 3, 143, 0.521);
+    backdrop-filter: blur(15px);
+    border-bottom: 2px solid var(--neon-pink);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-neon);
+}
+/* Margenes*/ 
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    width: 100%;
+}
+
+.nav-brand h1 {
+  color: var(--primary-color);
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+/*movimineto logo*/
+.navbar-brand:hover {
+    transform: scale(1.1) rotate(4deg);
+}
+
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-color);
+  background: rgba(212, 175, 55, 0.1);
+  transform: translateY(-2px);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary-color);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 80%;
+}
+
+/* Contenido Principal */
+.main-content {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+/* Seccion*/
+.hero {
+  text-align: center;
+  padding: 4rem 0;
+  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.hero-image {
+  margin: 2rem 0;
+  animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.roulette-hero {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: var(--shadow-hover);
+  transition: transform 0.3s ease;
+}
+
+.roulette-hero:hover {
+  transform: scale(1.05);
+}
+
+/* CAjitas del inicio */
+.features {
+  padding: 4rem 0;
+}
+
+.features h3 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 3rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.feature-card {
+  background: rgba(64, 3, 143, 0.521);
+  padding: 2rem;
+  border-radius: 17px; 
+  text-align: center;
+  border: 1px solid var(--border-color);
+  transition: all 0.7s ease;
+  box-shadow: var(--shadow);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary-color);
+}
+
+.feature-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.feature-card h4 {
+  color: var(--primary-color);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #dbb741 100%);
+  color: var(--background-dark);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover),var(--glow-gold);
+  background: linear-gradient(135deg, #b8941f 0%, var(--primary-color) 100%);
+  
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--secondary-color) 0%, #a00000 100%);
+  color: var(--text-light);
+  box-shadow: var(--shadow);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  background: linear-gradient(135deg, #a00000 0%, var(--secondary-color) 100%);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+}
+
+/* Formularios */
+.form-section {
+  padding: 2rem 0;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background: rgba(45, 45, 45, 0.9);
+  padding: 3rem;
+  border-radius: 15px;
+  box-shadow: var(--shadow-hover);
+  border: 1px solid var(--border-color);
+}
+
+.form-container h2 {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.form-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: rgba(26, 26, 26, 0.8);
+  color: var(--text-light);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.form-footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--text-muted);
+}
+
+.form-footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Secciones de Información */
+.info-section,
+.rules-section {
+  padding: 2rem 0;
+}
+
+.info-section h2,
+.rules-section h2 {
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.info-card,
+.rules-card {
+  background: rgba(45, 45, 45, 0.8);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.info-card h3,
+.rules-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.info-card h4,
+.rules-card h4 {
+  color: var(--text-light);
+  margin: 1.5rem 0 1rem 0;
+}
+
+.info-card ul,
+.rules-card ul {
+  margin-left: 1.5rem;
+  color: var(--text-muted);
+}
+
+.info-card li,
+.rules-card li {
+  margin-bottom: 0.5rem;
+}
+
+/* Grids específicos */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.team-member {
+  background: rgba(26, 26, 26, 0.5);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.team-member h4 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.tech-item {
+  background: rgba(26, 26, 26, 0.5);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.tech-item h4 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.academic-notice {
+  border: 2px solid var(--warning-color);
+  background: rgba(255, 193, 7, 0.1);
+}
+
+.academic-notice h3 {
+  color: var(--warning-color);
+}
+
+/* Reglas específicas */
+.bet-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.bet-category {
+  background: rgba(26, 26, 26, 0.5);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.bet-category h4 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.odds-table {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.odds-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(26, 26, 26, 0.5);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.odds-table th,
+.odds-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.odds-table th {
+  background: var(--primary-color);
+  color: var(--background-dark);
+  font-weight: bold;
+}
+
+.odds-table tr:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.responsible-gaming {
+  border: 2px solid var(--success-color);
+  background: rgba(40, 167, 69, 0.1);
+}
+
+.responsible-gaming h3 {
+  color: var(--success-color);
+}
+
+.responsible-tips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.tip-category {
+  background: rgba(26, 26, 26, 0.5);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.tip-category h4 {
+  color: var(--success-color);
+  margin-bottom: 1rem;
+}
+
+.help-resources {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(40, 167, 69, 0.2);
+  border-radius: 10px;
+  border: 1px solid var(--success-color);
+}
+
+.help-resources h4 {
+  color: var(--success-color);
+  margin-bottom: 1rem;
+}
+
+.roulette-image-container {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.roulette-table {
+  max-width: 500px;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: var(--shadow-hover);
+  transition: transform 0.3s ease;
+}
+
+.roulette-table:hover {
+  transform: scale(1.02);
+}
+
+/* Perfil de Usuario */
+.profile-section {
+  padding: 2rem 0;
+}
+
+.profile-section h2 {
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.profile-card,
+.balance-card,
+.transactions-card {
+  background: rgba(45, 45, 45, 0.8);
+  padding: 2rem;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.profile-card h3,
+.balance-card h3,
+.transactions-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.info-item label {
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.info-item span {
+  color: var(--text-muted);
+}
+
+.balance-display {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.balance-amount {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.balance-currency {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.balance-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.transactions-table {
+  overflow-x: auto;
+}
+
+.transactions-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(26, 26, 26, 0.5);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.transactions-table th,
+.transactions-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.transactions-table th {
+  background: var(--primary-color);
+  color: var(--background-dark);
+  font-weight: bold;
+}
+
+.transaction-type {
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.transaction-type.win {
+  background: var(--success-color);
+  color: white;
+}
+
+.transaction-type.bet {
+  background: var(--accent-color);
+  color: white;
+}
+
+.transaction-type.deposit {
+  background: var(--primary-color);
+  color: var(--background-dark);
+}
+
+.amount.positive {
+  color: var(--success-color);
+  font-weight: bold;
+}
+
+.amount.negative {
+  color: var(--danger-color);
+  font-weight: bold;
+}
+
+.profile-actions {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Transacciones */
+.transactions-section {
+  padding: 2rem 0;
+}
+
+.transactions-section h2 {
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.current-balance {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: rgba(45, 45, 45, 0.8);
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.current-balance h3 {
+  color: var(--text-light);
+  font-size: 1.5rem;
+}
+
+.transaction-forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.transaction-card {
+  background: rgba(45, 45, 45, 0.8);
+  padding: 2rem;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.transaction-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.transaction-card p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.withdrawal-note {
+  margin: 1rem 0;
+}
+
+.withdrawal-note p {
+  color: var(--warning-color);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.transaction-history {
+  background: rgba(45, 45, 45, 0.8);
+  padding: 2rem;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.transaction-history h3 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.history-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: rgba(26, 26, 26, 0.8);
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.history-table {
+  overflow-x: auto;
+}
+
+.history-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(26, 26, 26, 0.5);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.history-table th,
+.history-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.history-table th {
+  background: var(--primary-color);
+  color: var(--background-dark);
+  font-weight: bold;
+}
+
+.status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status.completed {
+  background: var(--success-color);
+  color: white;
+}
+
+.status.pending {
+  background: var(--warning-color);
+  color: var(--background-dark);
+}
+
+.status.failed {
+  background: var(--danger-color);
+  color: white;
+}
+
+.transaction-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Mesa de Ruleta */
+.roulette-section {
+  padding: 2rem 0;
+}
+
+.roulette-section h2 {
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.game-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(45, 45, 45, 0.8);
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-light.accepting {
+  background: var(--success-color);
+}
+
+.status-light.waiting {
+  background: var(--warning-color);
+}
+
+.status-light.paying {
+  background: var(--primary-color);
+}
+
+.status-text {
+  font-weight: bold;
+  color: var(--text-light);
+}
+
+.game-timer {
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.timer {
+  font-size: 1.2rem;
+  color: var(--accent-color);
+}
+
+.roulette-game {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.roulette-wheel-container {
+  position: relative;
+  text-align: center;
+  background: rgba(45, 45, 45, 0.8);
+  padding: 2rem;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.roulette-wheel {
+  max-width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: var(--shadow-hover);
+  animation: spin 10s linear infinite;
+}
+
+.wheel-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ball-indicator {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  animation: ballSpin 3s ease-in-out infinite;
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.balance-display,
+.recent-numbers,
+.recent-bets {
+  background: rgba(45, 45, 45, 0.8);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.recent-numbers h4,
+.recent-bets h4 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.numbers-history {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.number-result {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: 0.9rem;
+}
+
+.number-result.rojo {
+  background: var(--danger-color);
+}
+
+.number-result.negro {
+  background: #333333;
+}
+
+.number-result.verde {
+  background: var(--success-color);
+}
+
+
+.bets-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bet-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  background: rgba(26, 26, 26, 0.5);
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.bet-type {
+  font-weight: bold;
+  color: var(--text-light);
+}
+
+.bet-amount {
+  color: var(--text-muted);
+}
+
+.bet-result.win {
+  color: var(--success-color);
+  font-weight: bold;
+}
+
+.bet-result.loss {
+  color: var(--danger-color);
+  font-weight: bold;
+}
+
+/* Apuestas */
+.betting-section {
+  background: rgba(45, 45, 45, 0.8);
+  padding: 2rem;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.betting-section h3 {
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+.betting-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.chip-selector h4,
+.bet-options h4,
+.number-selector h4 {
+  color: var(--text-light);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.chips {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.chip {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid var(--primary-color);
+  background: var(--background-light);
+  color: var(--text-light);
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip:hover,
+.chip.active {
+  background: var(--primary-color);
+  color: var(--background-dark);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-hover);
+}
+
+.chip-1 {
+  border-color: #ffffff;
+}
+.chip-5 {
+  border-color: var(--danger-color);
+}
+.chip-10 {
+  border-color: var(--primary-color);
+}
+.chip-25 {
+  border-color: var(--success-color);
+}
+.chip-50 {
+  border-color: var(--accent-color);
+}
+.chip-100 {
+  border-color: var(--secondary-color);
+}
+
+.bet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.bet-category h5 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.bet-btn {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.bet-btn:hover {
+  background: var(--primary-color);
+  color: var(--background-dark);
+  border-color: var(--primary-color);
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  gap: 0.5rem;
+  max-width: 600px;
+}
+
+.number-btn {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--border-color);
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.number-btn.red {
+  background: var(--danger-color);
+}
+
+.number-btn.black {
+  background: #333333;
+}
+
+.number-btn.zero {
+  background: var(--success-color);
+}
+
+.number-btn:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow);
+  border-color: var(--primary-color);
+}
+
+.betting-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.game-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Footer */
+.footer {
+  background:rgba(64, 3, 143, 0.521);
+  border-top: 2px solid var(--primary-color);
+  padding: 2rem 0;
+  text-align: center;
+  margin-top: auto;
+}
+
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/* Dieño */
+@media (max-width: 1200px) {
+  .container {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+
+  .roulette-game {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .game-info {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .balance-display,
+  .recent-numbers,
+  .recent-bets {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-forms {
+    grid-template-columns: 1fr;
+  }
+
+  .bet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-status {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .game-info {
+    flex-direction: column;
+  }
+
+  .numbers-grid {
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  }
+
+  .number-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .chips {
+    justify-content: center;
+  }
+
+  .chip {
+    width: 50px;
+    height: 50px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-container {
+    padding: 2rem 1.5rem;
+    margin: 0 10px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .balance-amount {
+    font-size: 2rem;
+  }
+
+  .betting-actions,
+  .game-actions,
+  .transaction-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .numbers-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .number-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Acceso */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Contraste*/
+@media (prefers-contrast: high) {
+  :root {
+    --primary-color: #ffff00;
+    --secondary-color: #ff0000;
+    --background-dark: #000000;
+    --background-light: #333333;
+    --text-light: #ffffff;
+    --border-color: #ffffff;
+  }
+}
+
+/* pantallas*/
+@media (max-height: 600px) {
+  .hero {
+    padding: 2rem 0;
+  }
+
+  .form-section {
+    min-height: auto;
+    padding: 1rem 0;
+  }
+
+  .form-container {
+    padding: 2rem;
+  }
+}

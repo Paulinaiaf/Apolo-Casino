@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de Ruleta - Apolo Casino</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="Perfil" class="header"></header>
+
+    <main class="main-content">
+
+        <!-- Estado del juego - barra superior -->
+        <section class="roulette-section">
+            <div class="container">
+                <h2>Mesa de Ruleta Europea</h2>
+                
+                <div class="game-status">
+                    <div class="status-indicator">
+                        <span class="status-light accepting"></span>
+                        <span class="status-text">Recibiendo Apuestas</span>
+                    </div>
+                    <div class="game-timer">Tiempo restante: <span class="timer">00:30</span></div>
+                </div>
+                <!-- Visualizacion de la ruleta y la info del jugador-->
+                <div class="roulette-game">
+                    <div class="roulette-wheel-container">
+                        <img src="ruleta desde arriba.png" alt="Mesa de ruleta europea" class="roulette-wheel">
+                        <div class="wheel-overlay">
+                            <div class="ball-indicator"></div>
+                        </div>
+                    </div>
+
+                    <div class="game-info">
+                        <div class="balance-display">
+                            <h3>Saldo Disponible</h3>
+                            <div class="balance-amount">$0.00</div>
+                        </div>
+
+                        <div class="recent-numbers">
+                            <h4>Últimos 5 Números Ganadores</h4>
+                            <div class="numbers-history">
+                                <div class="number-result negro">-</div>
+                                <div class="number-result rojo">-</div>
+                                <div class="number-result negro">-</div>
+                                <div class="number-result rojo">-</div>
+                                <div class="number-result negro">-</div>
+                            </div>
+                        </div>
+
+                        <div class="recent-bets">
+                            <h4>Últimas 5 Apuestas</h4>
+                            <div class="bets-history">
+                                <div class="bet-item">
+                                    <span class="bet-type">-</span>
+                                    <span class="bet-amount">-</span>
+                                    <span class="bet-result">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seccion para apostar-->
+                <div class="betting-section">
+                    <h3>Realizar Apuesta</h3>
+                    
+                    <div class="betting-controls">
+
+                        <!--Seleccion de fichas-->
+                        <div class="chip-selector">
+                            <h4>Seleccionar Ficha</h4>
+                            <div class="chips">
+                                <button class="chip chip-1" data-value="1">$1</button>
+                                <button class="chip chip-5" data-value="5">$5</button>
+                                <button class="chip chip-10" data-value="10">$10</button>
+                                <button class="chip chip-25" data-value="25">$25</button>
+                                <button class="chip chip-50 active" data-value="50">$50</button>
+                                <button class="chip chip-100" data-value="100">$100</button>
+                            </div>
+                        </div>
+                        <!--Opcion de apuestas (simples/docenas/columnas)-->
+                        <div class="bet-options">
+                            <h4>Opciones de Apuesta</h4>
+                            <div class="bet-grid">
+                                <div class="bet-category">
+                                    <h5>Apuestas Simples</h5>
+                                    <button class="bet-btn" data-bet="rojo">Rojo (1:1)</button>
+                                    <button class="bet-btn" data-bet="negro">Negro (1:1)</button>
+                                    <button class="bet-btn" data-bet="par">Par (1:1)</button>
+                                    <button class="bet-btn" data-bet="impar">Impar (1:1)</button>
+                                    <button class="bet-btn" data-bet="bajo">1-18 (1:1)</button>
+                                    <button class="bet-btn" data-bet="alto">19-36 (1:1)</button>
+                                </div>
+                                
+                                <div class="bet-category">
+                                    <h5>Docenas y Columnas</h5>
+                                    <button class="bet-btn" data-bet="docena1">1ª Docena (2:1)</button>
+                                    <button class="bet-btn" data-bet="docena2">2ª Docena (2:1)</button>
+                                    <button class="bet-btn" data-bet="docena3">3ª Docena (2:1)</button>
+                                    <button class="bet-btn" data-bet="columna1">1ª Columna (2:1)</button>
+                                    <button class="bet-btn" data-bet="columna2">2ª Columna (2:1)</button>
+                                    <button class="bet-btn" data-bet="columna3">3ª Columna (2:1)</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Seleccion de apuesta numero directo-->
+                        <div class="number-selector">
+                            <h4>Apuesta Directa a Número (35:1)</h4>
+                            <div class="numbers-grid">
+                                <button class="number-btn verde" data-number="0">0</button>
+                                <button class="number-btn rojo" data-number="1">1</button>
+                                <button class="number-btn negro" data-number="2">2</button>
+                                <button class="number-btn rojo" data-number="3">3</button>
+                                <button class="number-btn negro" data-number="4">4</button>
+                                <button class="number-btn rojo" data-number="5">5</button>
+                                <button class="number-btn negro" data-number="6">6</button>
+                                <button class="number-btn rojo" data-number="7">7</button>
+                                <button class="number-btn negro" data-number="8">8</button>
+                                <button class="number-btn rojo" data-number="9">9</button>
+                                <button class="number-btn negro" data-number="10">10</button>
+                                <button class="number-btn negro" data-number="11">11</button>
+                                <button class="number-btn rojo" data-number="12">12</button>
+                                <button class="number-btn negro" data-number="13">13</button>
+                                <button class="number-btn rojo" data-number="14">14</button>
+                                <button class="number-btn negro" data-number="15">15</button>
+                                <button class="number-btn rojo" data-number="16">16</button>
+                                <button class="number-btn negro" data-number="17">17</button>
+                                <button class="number-btn rojo" data-number="18">18</button>
+                                <button class="number-btn rojo" data-number="19">19</button>
+                                <button class="number-btn negro" data-number="20">20</button>
+                                <button class="number-btn rojo" data-number="21">21</button>
+                                <button class="number-btn negro" data-number="22">22</button>
+                                <button class="number-btn rojo" data-number="23">23</button>
+                                <button class="number-btn negro" data-number="24">24</button>
+                                <button class="number-btn rojo" data-number="25">25</button>
+                                <button class="number-btn negro" data-number="26">26</button>
+                                <button class="number-btn rojo" data-number="27">27</button>
+                                <button class="number-btn negro" data-number="28">28</button>
+                                <button class="number-btn negro" data-number="29">29</button>
+                                <button class="number-btn rojo" data-number="30">30</button>
+                                <button class="number-btn negro" data-number="31">31</button>
+                                <button class="number-btn rojo" data-number="32">32</button>
+                                <button class="number-btn negro" data-number="33">33</button>
+                                <button class="number-btn rojo" data-number="34">34</button>
+                                <button class="number-btn negro" data-number="35">35</button>
+                                <button class="number-btn rojo" data-number="36">36</button>
+
+                            </div>
+                        </div>
+                        <!--Botones de acciones de apuestas-->
+                        <div class="betting-actions">
+                            <button class="btn btn-secondary">Limpiar Apuestas</button>
+                            <button class="btn btn-primary">Confirmar Apuestas</button>
+                        </div>
+                    </div>
+                </div>
+                <!--Acciones generales del juego-->
+                <div class="game-actions">
+                    <a href="perfil.html" class="btn btn-secondary">Volver al Perfil</a>
+                    <button class="btn btn-primary">Girar Ruleta</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer"class="footer"></footer>
+    <script src="menuPrivado.js"></script>
+    <script src="validaciones.js"></script>
+    <script src="ruleta.js"></script>
+</body>
+</html>
